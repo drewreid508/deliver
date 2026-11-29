@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>GreenWorks Recycling · Video Library</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta property="og:title" content="GreenWorks Recycling · Video Library">
+<meta property="og:description" content="Your videos from 508 Media Co.">
+<meta property="og:image" content="https://deliver.508mediaco.com/greenworks/media/greenworks-ad-widescreen.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Schibsted+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Client video library: header with the client's logo, filter chips, then one grid of square thumbnails per delivery
+   date (newest first). Tap a thumbnail to open the player sheet with Download. One accent per client (--accent). */
+:root{
+  --ink:#08090C; --panel:#12151B; --panel2:#1A1E26; --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --fg:#F4F6F9; --fg2:#A4ACB8; --fg3:#6E7683;
+  --accent:#26A65B; --on-accent:#08090C;
+  --display:'Oswald','Arial Narrow',Impact,sans-serif;
+  --body:'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  color-scheme:dark; background:var(--ink);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--ink);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background-image:radial-gradient(80% 340px at 50% 0%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 75%);background-repeat:no-repeat}
+h1,h2,p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));
+  padding-block:24px 48px;display:flex;flex-direction:column;gap:36px}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mark{display:inline-flex;align-items:center;gap:7px;font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:.02em}
+.mark s{text-decoration:none;font-weight:600;color:transparent;-webkit-text-stroke:1px var(--fg)}
+.mark i{width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.dlall{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--on-accent);background:var(--accent);border-radius:999px;padding:9px 16px;white-space:nowrap}
+.dlall:focus-visible,.btn:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+
+/* client header */
+.client{display:flex;align-items:center;gap:clamp(16px,3vw,26px)}
+.logo{flex:0 0 auto;width:clamp(76px,14vw,112px);height:auto;aspect-ratio:1;object-fit:contain;border-radius:18%;background:#000;
+  box-shadow:0 0 0 1px var(--line2),0 10px 30px rgba(0,0,0,.5)}
+.client > div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.client h1{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(30px,6vw,52px);line-height:.98;letter-spacing:.005em;text-wrap:balance}
+.client p{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg2)}
+
+/* filters */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{all:unset;cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg2);
+  border:1px solid var(--line2);border-radius:999px;padding:8px 14px}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--ink);border-color:var(--fg)}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* delivery groups */
+.group{display:flex;flex-direction:column;gap:14px}
+.ghead{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3)}
+.ghead b{color:var(--fg);font-weight:500}
+.ghead::after{content:"";flex:1;height:1px;background:var(--line)}
+.new{font-size:10px;letter-spacing:.16em;color:var(--on-accent);background:var(--accent);border-radius:999px;padding:3px 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+@media (max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:10px}}
+.card{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:8px;min-width:0}
+.thumb{position:relative;display:block;width:100%;max-width:100%;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.card:hover .thumb img{transform:scale(1.035)}
+.card:focus-visible .thumb{outline:2px solid var(--accent);outline-offset:3px}
+.play{position:absolute;inset:auto auto 10px 10px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);color:#fff}
+.tag{position:absolute;top:8px;right:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:#fff;background:rgba(0,0,0,.6);border-radius:5px;padding:3px 7px}
+.dur{position:absolute;bottom:10px;right:10px;font-family:var(--mono);font-size:11.5px;color:#fff;background:rgba(0,0,0,.6);border-radius:5px;padding:3px 7px;font-variant-numeric:tabular-nums}
+.card b{font-weight:600;font-size:15px;line-height:1.3;color:var(--fg)}
+.empty{color:var(--fg2);font-size:15px}
+
+/* sorted sections: "For your editor" file cards + "Ready to post" videos (only when the client has files) */
+.sec{display:flex;flex-direction:column;gap:16px}
+.shead{display:flex;flex-direction:column;gap:4px}
+.shead h2{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:clamp(22px,3.6vw,28px);line-height:1.05;letter-spacing:.01em}
+.shead p{color:var(--fg2);font-size:14.5px;max-width:60ch}
+.files{display:grid;grid-template-columns:minmax(0,640px);gap:12px}
+.file{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.file .ic{flex:0 0 auto;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:var(--panel2);color:var(--accent)}
+.file > div{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.file b{font-weight:600;font-size:15.5px;line-height:1.3}
+.file span{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--fg3);text-transform:uppercase}
+.file .btn{flex:0 0 auto}
+.file .soon{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg3);border:1px dashed var(--line2);border-radius:999px;padding:8px 12px;white-space:nowrap}
+@media (max-width:520px){.file{flex-wrap:wrap}.file .btn,.file .soon{width:100%;justify-content:center;text-align:center}}
+
+/* player sheet */
+dialog{border:0;padding:0;margin:auto;background:transparent;color:var(--fg);max-width:min(1000px,100vw);width:100%;max-height:100vh}
+dialog::backdrop{background:rgba(4,5,7,.88);backdrop-filter:blur(4px)}
+.sheet{display:flex;flex-direction:column;gap:14px;padding:max(14px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+.stage{background:#000;border-radius:10px;overflow:hidden;display:flex;justify-content:center}
+.stage video{display:block;max-width:100%;max-height:calc(100vh - 190px);width:auto;height:auto}
+.stage video.wide{width:100%}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap}
+.meta > div:first-child{display:flex;flex-direction:column;gap:4px;min-width:0}
+.meta h2{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:clamp(22px,4vw,30px);line-height:1.05}
+.meta p{font-family:var(--mono);font-size:12px;color:var(--fg2);letter-spacing:.06em}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;border-radius:999px;padding:10px 16px;border:1px solid var(--line2);color:var(--fg)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn[hidden]{display:none!important}
+
+/* pictures: one block per owner ("Hayden's pictures"), one grid per set, lightbox with download */
+.owner{display:flex;flex-direction:column;gap:26px}
+.pset{display:flex;flex-direction:column;gap:12px}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}
+.phead > div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.phead b{font-weight:600;font-size:17px;line-height:1.25}
+.phead span{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg3)}
+.phead .btn{padding:8px 14px;font-size:13.5px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:8px}
+@media (max-width:520px){.pgrid{grid-template-columns:repeat(3,1fr);gap:4px}}
+.ph{all:unset;cursor:pointer;display:block;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+@media (max-width:520px){.ph{border-radius:4px}}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.ph:hover img{transform:scale(1.04)}
+.ph:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* photo labels: lower-third tag, accent bar wipes in, then the words rise; fires once as the tile scrolls into view */
+.ph{position:relative}
+.ph .plabel{position:absolute;left:0;right:0;bottom:0;padding:26px 9px 8px;display:flex;align-items:flex-end;gap:7px;pointer-events:none;
+  background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,.35) 60%,transparent);opacity:0;transition:opacity .4s ease var(--d,0s)}
+.ph .plabel i{flex:none;width:3px;align-self:stretch;min-height:14px;background:var(--accent);border-radius:2px;transform:scaleY(0);transform-origin:bottom;
+  transition:transform .45s cubic-bezier(.2,.8,.2,1) calc(var(--d,0s) + .1s)}
+.ph .plabel b{display:block;font-family:var(--body,inherit);overflow:hidden;font-weight:600;font-size:12.5px;line-height:1.25;color:#fff;letter-spacing:.01em;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.ph .plabel b span{display:block;transform:translateY(110%);transition:transform .55s cubic-bezier(.2,.8,.2,1) calc(var(--d,0s) + .22s)}
+.ph.in .plabel{opacity:1}.ph.in .plabel i{transform:none}.ph.in .plabel b span{transform:none}
+@media (max-width:520px){.ph .plabel{padding:18px 5px 5px;gap:4px}.ph .plabel b{font-size:10px}.ph .plabel i{width:2px}}
+@media (prefers-reduced-motion:reduce){.ph .plabel,.ph .plabel i,.ph .plabel b span{transition:none!important}}
+#viewer .stage img{display:block;max-width:100%;max-height:calc(100vh - 170px);width:auto;height:auto;object-fit:contain}
+
+/* footer */
+.foot{display:grid;grid-template-columns:1fr auto;gap:18px 28px;align-items:center;border-top:1px solid var(--line);padding-top:26px}
+.foot p{color:var(--fg2);font-size:15px;max-width:52ch}
+.foot p b{color:var(--fg);font-weight:600}
+.foot .acts{justify-content:flex-end}
+.contact{font-family:var(--mono);font-size:13px;color:var(--fg3);display:flex;gap:6px 18px;flex-wrap:wrap}
+.contact span{color:var(--fg2)}
+@media (max-width:640px){.foot{grid-template-columns:1fr}.foot .acts{justify-content:flex-start}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="https://508mediaco.com" target="_blank" rel="noopener" aria-label="508 Media Co."><span>508</span><s>MEDIA CO.</s><i></i></a>
+    <a class="dlall" id="dlall" href="#" target="_blank" rel="noopener" hidden>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+      Download all
+    </a>
+  </header>
+
+  <section class="client">
+    <img class="logo" id="logo" alt="" hidden>
+    <div><h1 id="cname"></h1><p id="count"></p></div>
+  </section>
+
+  <div class="filters" id="filters" role="group" aria-label="Show videos" hidden>
+    <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
+    <button class="chip" type="button" data-f="tall" aria-pressed="false">Phone · 9:16</button>
+    <button class="chip" type="button" data-f="wide" aria-pressed="false">Widescreen · 16:9</button>
+  </div>
+
+  <section class="sec" id="editor" hidden>
+    <div class="shead"><h2>For your editor</h2><p>Full-quality files to send to whoever edits your videos.</p></div>
+    <div class="files" id="files"></div>
+  </section>
+
+  <section class="sec" id="posts">
+    <div class="shead" id="postshead" hidden><h2>Ready to post</h2><p>Finished videos you can post as they are. Tap one to watch or download.</p></div>
+    <main id="lib"></main>
+  </section>
+
+  <section class="sec" id="pics" hidden>
+    <div id="plib" style="display:flex;flex-direction:column;gap:44px"></div>
+  </section>
+
+  <footer class="foot">
+    <p>Need a file re-sent or a different size? <b>Text Drew</b> anytime. Know a business that needs video? Send them my way and get <b>$50 off</b> your next one.</p>
+    <div class="acts">
+      <a class="btn primary" href="https://g.page/r/CQRtijkKqWhOEBI/review" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg>
+        Leave a review
+      </a>
+    </div>
+    <div class="contact"><span>Drew Reid · 508 Media Co.</span><span>(864) 915-4071</span><span>drew@508mediaco.com</span></div>
+  </footer>
+</div>
+
+<dialog id="player" aria-labelledby="ptitle">
+  <div class="sheet">
+    <div class="stage"><video id="pv" controls playsinline preload="metadata"></video></div>
+    <div class="meta">
+      <div><h2 id="ptitle"></h2><p id="pmeta"></p></div>
+      <div class="acts">
+        <a class="btn primary" id="pdl" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+          Download
+        </a>
+        <button class="btn" id="pprev" type="button" aria-label="Previous video">‹</button>
+        <button class="btn" id="pnext" type="button" aria-label="Next video">›</button>
+        <button class="btn" id="pclose" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="viewer" aria-labelledby="vtitle">
+  <div class="sheet">
+    <div class="stage"><img id="vi" alt=""></div>
+    <div class="meta">
+      <div><h2 id="vtitle"></h2><p id="vmeta"></p></div>
+      <div class="acts">
+        <a class="btn primary" id="vdl">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+          Download
+        </a>
+        <button class="btn" id="vprev" type="button" aria-label="Previous photo">‹</button>
+        <button class="btn" id="vnext" type="button" aria-label="Next photo">›</button>
+        <button class="btn" id="vclose" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+var DATA = {"name": "GreenWorks Recycling", "logo": "logo.png", "drive": "", "updated": "2026-11-29", "files": [], "photos": [{"id": "photos-feed-4-5", "title": "Photos · Feed (4:5)", "owner": "", "date": "2026-11-29", "order": 0, "zip": "media/photos/photos-feed-4-5/photos-feed-4-5.zip", "items": [{"src": "media/photos/photos-feed-4-5/photos-feed-4-5-01.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-01-t.jpg", "w": 1080, "h": 1350, "label": "Yard aerial"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-02.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-02-t.jpg", "w": 1080, "h": 1350, "label": "Yard and rail line aerial"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-03.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-03-t.jpg", "w": 1080, "h": 1350, "label": "Dump truck aerial"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-04.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-04-t.jpg", "w": 1080, "h": 1350, "label": "GreenWorks truck from above"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-05.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-05-t.jpg", "w": 1080, "h": 1350, "label": "Loaded flatbed aerial"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-06.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-06-t.jpg", "w": 1080, "h": 1350, "label": "Yard trucks aerial"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-07.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-07-t.jpg", "w": 1080, "h": 1350, "label": "Loader into the pile"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-08.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-08-t.jpg", "w": 1080, "h": 1350, "label": "Wood pile wide"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-09.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-09-t.jpg", "w": 1080, "h": 1350, "label": "Loader at work"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-10.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-10-t.jpg", "w": 1080, "h": 1350, "label": "Loader loading dump truck"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-11.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-11-t.jpg", "w": 1080, "h": 1350, "label": "Bucket against the sky"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-12.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-12-t.jpg", "w": 1080, "h": 1350, "label": "Loader operator"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-13.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-13-t.jpg", "w": 1080, "h": 1350, "label": "Loader operator, close"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-14.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-14-t.jpg", "w": 1080, "h": 1350, "label": "Pickup bed of firewood"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-15.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-15-t.jpg", "w": 1080, "h": 1350, "label": "Loader loading pickup"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-16.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-16-t.jpg", "w": 1080, "h": 1350, "label": "Filling a bulk bag"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-17.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-17-t.jpg", "w": 1080, "h": 1350, "label": "Bulk bag close-up"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-18.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-18-t.jpg", "w": 1080, "h": 1350, "label": "Bulk bag at the blocks"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-19.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-19-t.jpg", "w": 1080, "h": 1350, "label": "Bulk bag lifted into a Ram"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-20.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-20-t.jpg", "w": 1080, "h": 1350, "label": "Bulk bag in the Ram bed"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-21.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-21-t.jpg", "w": 1080, "h": 1350, "label": "Handshake at the yard"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-22.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-22-t.jpg", "w": 1080, "h": 1350, "label": "Bundle station"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-23.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-23-t.jpg", "w": 1080, "h": 1350, "label": "Bundling close-up"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-24.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-24-t.jpg", "w": 1080, "h": 1350, "label": "Carrying wood"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-25.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-25-t.jpg", "w": 1080, "h": 1350, "label": "Loader at the flatbed"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-26.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-26-t.jpg", "w": 1080, "h": 1350, "label": "Strapping the load"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-27.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-27-t.jpg", "w": 1080, "h": 1350, "label": "Bulk bags on the flatbed"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-28.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-28-t.jpg", "w": 1080, "h": 1350, "label": "GreenWorks truck"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-29.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-29-t.jpg", "w": 1080, "h": 1350, "label": "GreenWorks crew on the Moffett"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-30.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-30-t.jpg", "w": 1080, "h": 1350, "label": "Moffett at the house"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-31.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-31-t.jpg", "w": 1080, "h": 1350, "label": "Bulk bag delivered to the garage"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-32.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-32-t.jpg", "w": 1080, "h": 1350, "label": "Driver on a delivery"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-33.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-33-t.jpg", "w": 1080, "h": 1350, "label": "Delivery in the neighborhood"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-34.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-34-t.jpg", "w": 1080, "h": 1350, "label": "Flatbed top-down"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-35.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-35-t.jpg", "w": 1080, "h": 1350, "label": "Loaded flatbed from above"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-36.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-36-t.jpg", "w": 1080, "h": 1350, "label": "Moffett unloading aerial"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-37.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-37-t.jpg", "w": 1080, "h": 1350, "label": "Garage delivery from above"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-38.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-38-t.jpg", "w": 1080, "h": 1350, "label": "Bulk bag from above"}, {"src": "media/photos/photos-feed-4-5/photos-feed-4-5-39.jpg", "thumb": "media/photos/photos-feed-4-5/photos-feed-4-5-39-t.jpg", "w": 1080, "h": 1350, "label": "At the wood pile"}], "source": "/Users/drew/Desktop/GreenWorks - READY TO SEND/Photos 4x5 (Meta)"}, {"id": "screen-grabs-from-the-ad", "title": "Screen Grabs from the Ad", "owner": "", "date": "2026-11-29", "order": 1, "zip": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad.zip", "items": [{"src": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-01.jpg", "thumb": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-01-t.jpg", "w": 1920, "h": 1080, "label": "Jake at the wood pile"}, {"src": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-02.jpg", "thumb": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-02-t.jpg", "w": 1920, "h": 1080, "label": "Loader in the pile"}, {"src": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-03.jpg", "thumb": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-03-t.jpg", "w": 1920, "h": 1080, "label": "Loader carrying wood"}, {"src": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-04.jpg", "thumb": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-04-t.jpg", "w": 1920, "h": 1080, "label": "Bundle rack"}, {"src": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-05.jpg", "thumb": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-05-t.jpg", "w": 1920, "h": 1080, "label": "Loading bundles into a pickup"}, {"src": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-06.jpg", "thumb": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-06-t.jpg", "w": 1920, "h": 1080, "label": "Bulk bag into a pickup"}, {"src": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-07.jpg", "thumb": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-07-t.jpg", "w": 1920, "h": 1080, "label": "Bucket dumping into pickup"}, {"src": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-08.jpg", "thumb": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-08-t.jpg", "w": 1920, "h": 1080, "label": "Handshake in the loader"}, {"src": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-09.jpg", "thumb": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-09-t.jpg", "w": 1920, "h": 1080, "label": "Yard aerial"}, {"src": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-10.jpg", "thumb": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-10-t.jpg", "w": 1920, "h": 1080, "label": "Delivery truck in the neighborhood"}, {"src": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-11.jpg", "thumb": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-11-t.jpg", "w": 1920, "h": 1080, "label": "Delivery truck aerial"}, {"src": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-12.jpg", "thumb": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-12-t.jpg", "w": 1920, "h": 1080, "label": "Moffett at the garage"}, {"src": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-13.jpg", "thumb": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-13-t.jpg", "w": 1920, "h": 1080, "label": "Bulk bag at the garage"}, {"src": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-14.jpg", "thumb": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-14-t.jpg", "w": 1920, "h": 1080, "label": "Dump truck at the blocks"}, {"src": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-15.jpg", "thumb": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-15-t.jpg", "w": 1920, "h": 1080, "label": "Loader filling dump truck"}, {"src": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-16.jpg", "thumb": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-16-t.jpg", "w": 1920, "h": 1080, "label": "Dump truck loaded"}, {"src": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-17.jpg", "thumb": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-17-t.jpg", "w": 1920, "h": 1080, "label": "Moffett unloading bags"}, {"src": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-18.jpg", "thumb": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-18-t.jpg", "w": 1920, "h": 1080, "label": "Wood pile close"}, {"src": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-19.jpg", "thumb": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-19-t.jpg", "w": 1920, "h": 1080, "label": "GreenWorks crew on the Moffett"}, {"src": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-20.jpg", "thumb": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-20-t.jpg", "w": 1920, "h": 1080, "label": "Moffett carrying a bag"}, {"src": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-21.jpg", "thumb": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-21-t.jpg", "w": 1920, "h": 1080, "label": "Climbing onto the Moffett"}, {"src": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-22.jpg", "thumb": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-22-t.jpg", "w": 1920, "h": 1080, "label": "Strapping the load"}, {"src": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-23.jpg", "thumb": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-23-t.jpg", "w": 1920, "h": 1080, "label": "Dump truck in the yard"}, {"src": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-24.jpg", "thumb": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-24-t.jpg", "w": 1920, "h": 1080, "label": "Flatbed aerial"}, {"src": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-25.jpg", "thumb": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-25-t.jpg", "w": 1920, "h": 1080, "label": "Flatbed truck in the yard"}, {"src": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-26.jpg", "thumb": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-26-t.jpg", "w": 1920, "h": 1080, "label": "Neighborhood aerial with mountains"}, {"src": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-27.jpg", "thumb": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-27-t.jpg", "w": 1920, "h": 1080, "label": "Bundling station"}, {"src": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-28.jpg", "thumb": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-28-t.jpg", "w": 1920, "h": 1080, "label": "Strapped flatbed load"}, {"src": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-29.jpg", "thumb": "media/photos/screen-grabs-from-the-ad/screen-grabs-from-the-ad-29-t.jpg", "w": 1920, "h": 1080, "label": "Loader with bundle rack"}], "source": "/Users/drew/Desktop/GreenWorks - READY TO SEND/Screen grabs from the final video"}, {"id": "photos-full-size-website-google", "title": "Photos · Full Size (website, Google)", "owner": "", "date": "2026-11-29", "order": 2, "zip": "media/photos/photos-full-size-website-google/photos-full-size-website-google.zip", "items": [{"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-01.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-01-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-02.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-02-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-03.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-03-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-04.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-04-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-05.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-05-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-06.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-06-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-07.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-07-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-08.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-08-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-09.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-09-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-10.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-10-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-11.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-11-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-12.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-12-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-13.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-13-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-14.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-14-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-15.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-15-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-16.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-16-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-17.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-17-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-18.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-18-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-19.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-19-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-20.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-20-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-21.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-21-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-22.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-22-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-23.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-23-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-24.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-24-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-25.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-25-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-26.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-26-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-27.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-27-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-28.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-28-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-29.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-29-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-30.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-30-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-31.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-31-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-32.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-32-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-33.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-33-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-34.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-34-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-35.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-35-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-36.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-36-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-37.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-37-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-38.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-38-t.jpg", "w": 2560, "h": 1440}, {"src": "media/photos/photos-full-size-website-google/photos-full-size-website-google-39.jpg", "thumb": "media/photos/photos-full-size-website-google/photos-full-size-website-google-39-t.jpg", "w": 2560, "h": 1440}], "source": "/Users/drew/Desktop/GreenWorks - READY TO SEND/Other sizes/Photos - Full size 16x9 (website, Google)"}, {"id": "photos-stories-9-16", "title": "Photos · Stories (9:16)", "owner": "", "date": "2026-11-29", "order": 3, "zip": "media/photos/photos-stories-9-16/photos-stories-9-16.zip", "items": [{"src": "media/photos/photos-stories-9-16/photos-stories-9-16-01.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-01-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-02.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-02-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-03.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-03-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-04.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-04-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-05.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-05-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-06.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-06-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-07.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-07-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-08.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-08-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-09.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-09-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-10.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-10-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-11.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-11-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-12.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-12-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-13.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-13-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-14.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-14-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-15.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-15-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-16.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-16-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-17.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-17-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-18.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-18-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-19.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-19-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-20.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-20-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-21.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-21-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-22.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-22-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-23.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-23-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-24.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-24-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-25.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-25-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-26.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-26-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-27.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-27-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-28.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-28-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-29.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-29-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-30.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-30-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-31.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-31-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-32.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-32-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-33.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-33-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-34.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-34-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-35.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-35-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-36.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-36-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-37.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-37-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-38.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-38-t.jpg", "w": 1080, "h": 1920}, {"src": "media/photos/photos-stories-9-16/photos-stories-9-16-39.jpg", "thumb": "media/photos/photos-stories-9-16/photos-stories-9-16-39-t.jpg", "w": 1080, "h": 1920}], "source": "/Users/drew/Desktop/GreenWorks - READY TO SEND/Other sizes/Photos - Stories 9x16"}], "videos": [{"id": "greenworks-ad-widescreen", "title": "GreenWorks Ad · Widescreen (16:9)", "date": "2026-11-29", "order": 0, "src": "media/greenworks-ad-widescreen.mp4", "poster": "media/greenworks-ad-widescreen.jpg", "w": 1920, "h": 1080, "dur": 67.0, "download": "media/greenworks-ad-widescreen.mp4"}, {"id": "greenworks-ad-feed", "title": "GreenWorks Ad · Feed (4:5)", "date": "2026-11-29", "order": 1, "src": "media/greenworks-ad-feed.mp4", "poster": "media/greenworks-ad-feed.jpg", "w": 1080, "h": 1350, "dur": 67.0, "download": "media/greenworks-ad-feed.mp4"}, {"id": "greenworks-ad-alt-cut", "title": "GreenWorks Ad · Alternate Cut (4:5)", "date": "2026-11-29", "order": 2, "src": "media/greenworks-ad-alt-cut.mp4", "poster": "media/greenworks-ad-alt-cut.jpg", "w": 1080, "h": 1350, "dur": 78.04, "download": "media/greenworks-ad-alt-cut.mp4"}, {"id": "story-reel-feed", "title": "Story Reel · Feed (4:5)", "date": "2026-11-29", "order": 3, "src": "media/story-reel-feed.mp4", "poster": "media/story-reel-feed.jpg", "w": 1080, "h": 1350, "dur": 73.34, "download": "media/story-reel-feed.mp4"}, {"id": "delivery-reel-feed", "title": "Delivery Reel · Feed (4:5)", "date": "2026-11-29", "order": 4, "src": "media/delivery-reel-feed.mp4", "poster": "media/delivery-reel-feed.jpg", "w": 1080, "h": 1350, "dur": 20.45, "download": "media/delivery-reel-feed.mp4"}, {"id": "bundles-reel-feed", "title": "Bundles Reel · Feed (4:5)", "date": "2026-11-29", "order": 5, "src": "media/bundles-reel-feed.mp4", "poster": "media/bundles-reel-feed.jpg", "w": 1080, "h": 1350, "dur": 24.59, "download": "media/bundles-reel-feed.mp4"}, {"id": "story-reel-vertical", "title": "Story Reel · Reels & TikTok (9:16)", "date": "2026-11-29", "order": 6, "src": "media/story-reel-vertical.mp4", "poster": "media/story-reel-vertical.jpg", "w": 1080, "h": 1920, "dur": 73.34, "download": "media/story-reel-vertical.mp4"}, {"id": "delivery-reel-vertical", "title": "Delivery Reel · Reels & TikTok (9:16)", "date": "2026-11-29", "order": 7, "src": "media/delivery-reel-vertical.mp4", "poster": "media/delivery-reel-vertical.jpg", "w": 1080, "h": 1920, "dur": 20.45, "download": "media/delivery-reel-vertical.mp4"}, {"id": "bundles-reel-vertical", "title": "Bundles Reel · Reels & TikTok (9:16)", "date": "2026-11-29", "order": 8, "src": "media/bundles-reel-vertical.mp4", "poster": "media/bundles-reel-vertical.jpg", "w": 1080, "h": 1920, "dur": 24.59, "download": "media/bundles-reel-vertical.mp4"}]};
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var PLAY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+  // real shape for the badge: 4:5 feed cuts are vertical but not 9:16
+  var ratio = function(v){ var r = v.w / v.h; return r > 1.5 ? '16:9' : r > 1.1 ? '4:3' : r > .95 ? '1:1' : r > .7 ? '4:5' : '9:16'; };
+  var fmtDur = function(s){ s = Math.round(s); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); };
+  var fmtDate = function(d){ var p = d.split('-'); return new Date(+p[0], +p[1]-1, +p[2]).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}); };
+  var esc = function(t){ var e = document.createElement('i'); e.textContent = t; return e.innerHTML; };
+
+  document.title = DATA.name + ' · Video Library';
+  $('cname').textContent = DATA.name;
+  if (DATA.logo) { $('logo').src = DATA.logo; $('logo').alt = DATA.name + ' logo'; $('logo').hidden = false; }
+  if (DATA.drive) { $('dlall').href = DATA.drive; $('dlall').hidden = false; }
+  var files = DATA.files || [];
+  var tallR = DATA.videos.filter(function(v){ return v.h > v.w; }).map(ratio).filter(function(r, i, a){ return a.indexOf(r) === i; }).sort().reverse();
+  if (tallR.length) document.querySelector('.chip[data-f=tall]').textContent = 'Phone · ' + tallR.join(' + ');
+  var vids = DATA.videos.slice().sort(function(a,b){ return a.date < b.date ? 1 : a.date > b.date ? -1 : a.order - b.order; });
+  if (!vids.length && files.length) $('posts').hidden = true;
+  $('count').textContent = (vids.length ? vids.length + (vids.length === 1 ? ' video' : ' videos') + ' · ' : '') + 'updated ' + fmtDate(vids.length ? vids[0].date : DATA.updated);
+  var hasTall = vids.some(function(v){ return v.h > v.w; }), hasWide = vids.some(function(v){ return v.w >= v.h; });
+  if (hasTall && hasWide) $('filters').hidden = false;
+
+  var DL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>';
+  var FOLDER = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
+  if (files.length) {
+    $('editor').hidden = false; $('postshead').hidden = false;
+    $('files').innerHTML = files.map(function(f){
+      return '<div class="file"><span class="ic">' + FOLDER + '</span><div><b>' + esc(f.title) + '</b><span>' +
+        esc([f.date ? fmtDate(f.date) : '', f.note || ''].filter(Boolean).join(' · ')) + '</span></div>' +
+        (f.url ? '<a class="btn primary" href="' + esc(f.url) + '" target="_blank" rel="noopener">' + DL + 'Download</a>'
+               : '<span class="soon">Link coming soon</span>') + '</div>';
+    }).join('');
+  }
+  var filter = 'all', shown = [];
+  function render(){
+    var lib = $('lib'), html = '', groups = [], by = {};
+    shown = vids.filter(function(v){ return filter === 'all' || (filter === 'tall') === (v.h > v.w); });
+    shown.forEach(function(v){ if (!by[v.date]) { by[v.date] = []; groups.push(v.date); } by[v.date].push(v); });
+    groups.forEach(function(d, gi){
+      html += '<section class="group"><div class="ghead"><b>' + fmtDate(d) + '</b>' + by[d].length + (by[d].length === 1 ? ' video' : ' videos') +
+              (gi === 0 && d === vids[0].date ? '<span class="new">New</span>' : '') + '</div><div class="grid">';
+      by[d].forEach(function(v){
+        var i = shown.indexOf(v);
+        html += '<button class="card" type="button" data-i="' + i + '" aria-label="Play ' + esc(v.title) + '">' +
+          '<span class="thumb"><img src="' + v.poster + '" alt="" loading="lazy" width="720" height="720">' +
+          '<span class="tag">' + ratio(v) + '</span><span class="play">' + PLAY + '</span><span class="dur">' + fmtDur(v.dur) + '</span></span>' +
+          '<b>' + esc(v.title) + '</b></button>';
+      });
+      html += '</div></section>';
+    });
+    lib.style.display = 'flex'; lib.style.flexDirection = 'column'; lib.style.gap = '34px';
+    lib.innerHTML = html || '<p class="empty">No videos in this view yet.</p>';
+  }
+  render();
+
+  document.querySelectorAll('.chip').forEach(function(c){
+    c.addEventListener('click', function(){
+      filter = c.dataset.f;
+      document.querySelectorAll('.chip').forEach(function(o){ o.setAttribute('aria-pressed', o === c ? 'true' : 'false'); });
+      render();
+    });
+  });
+
+  var dlg = $('player'), pv = $('pv'), cur = -1;
+  function open(i){
+    cur = (i + shown.length) % shown.length; var v = shown[cur];
+    pv.className = v.w >= v.h ? 'wide' : '';
+    pv.poster = v.poster; pv.src = v.src;
+    $('ptitle').textContent = v.title;
+    $('pmeta').textContent = fmtDate(v.date) + ' · ' + (v.h > v.w ? 'Phone ' : 'Widescreen ') + ratio(v) + ' · ' + fmtDur(v.dur);
+    var dl = v.download || DATA.drive;
+    if (dl) { $('pdl').href = dl; $('pdl').hidden = false; } else { $('pdl').hidden = true; }
+    if (dl && !/^https?:/.test(dl)) $('pdl').setAttribute('download', dl.split('/').pop()); else $('pdl').removeAttribute('download');
+    $('pprev').hidden = $('pnext').hidden = shown.length < 2;
+    if (!dlg.open) dlg.showModal();
+    if (location.hash !== '#' + v.id) history.replaceState(null, '', '#' + v.id);
+    pv.play().catch(function(){});
+  }
+  function close(){ pv.pause(); pv.removeAttribute('src'); pv.load(); if (dlg.open) dlg.close(); history.replaceState(null, '', location.pathname); }
+  $('lib').addEventListener('click', function(e){ var c = e.target.closest('.card'); if (c) open(+c.dataset.i); });
+  $('pclose').addEventListener('click', close);
+  $('pprev').addEventListener('click', function(){ open(cur - 1); });
+  $('pnext').addEventListener('click', function(){ open(cur + 1); });
+  dlg.addEventListener('cancel', function(e){ e.preventDefault(); close(); });
+  dlg.addEventListener('click', function(e){ if (e.target === dlg) close(); });
+  document.addEventListener('keydown', function(e){
+    if (!dlg.open) return;
+    if (e.key === 'ArrowRight') open(cur + 1); else if (e.key === 'ArrowLeft') open(cur - 1);
+  });
+  // ---- pictures ----
+  var sets = (DATA.photos || []).slice().sort(function(a,b){ return a.order - b.order; });
+  var flat = [];
+  if (sets.length) {
+    $('pics').hidden = false; $('postshead').hidden = false;
+    var owners = [], byO = {};
+    sets.forEach(function(st){ var o = st.owner || ''; if (!byO[o]) { byO[o] = []; owners.push(o); } byO[o].push(st); });
+    $('plib').innerHTML = owners.map(function(o){
+      var n = byO[o].reduce(function(t, st){ return t + st.items.length; }, 0);
+      return '<div class="owner"><div class="shead"><h2>' + esc(o ? o + "'s pictures" : 'Pictures') + '</h2><p>' + n +
+        ' edited photos. Tap one to see it full size, or download a whole set.</p></div>' +
+        byO[o].map(function(st){
+          return '<div class="pset"><div class="phead"><div><b>' + esc(st.title) + '</b><span>' + st.items.length + ' photos · ' + fmtDate(st.date) + '</span></div>' +
+            (st.zip ? '<a class="btn" href="' + esc(st.zip) + '" download>' + DL + 'Download all</a>' : '') + '</div><div class="pgrid">' +
+            st.items.map(function(it, k){
+              var i = flat.push({it: it, st: st, k: k}) - 1;
+              return '<button class="ph" type="button" data-p="' + i + '" aria-label="View ' + esc(st.title) + ' photo ' + (k + 1) + '"><img src="' + it.thumb + '" alt="' + esc(it.label || '') + '" loading="lazy">' +
+                (it.label ? '<span class="plabel" style="--d:' + ((k % 4) * 0.09).toFixed(2) + 's"><i></i><b><span>' + esc(it.label) + '</span></b></span>' : '') + '</button>';
+            }).join('') + '</div></div>';
+        }).join('') + '</div>';
+    }).join('');
+    var tagged = $('plib').querySelectorAll('.ph .plabel');
+    if (tagged.length) {
+      var reveal = function(el){ el.classList.add('in'); };
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); } }); }, {threshold: .45});
+        tagged.forEach(function(t){ io.observe(t.parentNode); });
+      } else tagged.forEach(function(t){ reveal(t.parentNode); });
+    }
+  }
+  var nPics = flat.length;
+  if (nPics) $('count').textContent = (vids.length ? vids.length + (vids.length === 1 ? ' video · ' : ' videos · ') : '') + nPics + ' photos · updated ' +
+    fmtDate([vids.length ? vids[0].date : '', sets.map(function(s){ return s.date; }).sort().pop()].sort().pop());
+  var vw = $('viewer'), vcur = -1;
+  function vopen(i){
+    vcur = (i + flat.length) % flat.length; var f = flat[vcur];
+    $('vi').src = f.it.src; $('vi').alt = f.it.label || (f.st.title + ' photo ' + (f.k + 1));
+    $('vtitle').textContent = f.it.label || f.st.title; $('vmeta').textContent = (f.it.label ? f.st.title + ' · ' : '') + (f.k + 1) + ' of ' + f.st.items.length;
+    $('vdl').href = f.it.src; $('vdl').setAttribute('download', f.it.src.split('/').pop());
+    if (!vw.open) vw.showModal();
+  }
+  function vclose(){ if (vw.open) vw.close(); $('vi').removeAttribute('src'); }
+  $('plib').addEventListener('click', function(e){ var b = e.target.closest('.ph'); if (b) vopen(+b.dataset.p); });
+  $('vclose').addEventListener('click', vclose);
+  $('vprev').addEventListener('click', function(){ vopen(vcur - 1); });
+  $('vnext').addEventListener('click', function(){ vopen(vcur + 1); });
+  vw.addEventListener('cancel', function(e){ e.preventDefault(); vclose(); });
+  vw.addEventListener('click', function(e){ if (e.target === vw) vclose(); });
+  document.addEventListener('keydown', function(e){
+    if (!vw.open) return;
+    if (e.key === 'ArrowRight') vopen(vcur + 1); else if (e.key === 'ArrowLeft') vopen(vcur - 1);
+  });
+
+  var h = location.hash.slice(1);
+  if (h) { var i = shown.findIndex(function(v){ return v.id === h; }); if (i >= 0) open(i); }
+})();
+</script>
+</body>
+</html>
